@@ -6,7 +6,6 @@
 // #include <esp_adc/adc_oneshot.h>
 #include "max17048.h"
 #include "esp_log.h"
-#include <memory.h>
 
 class PowerManager {
 private:
@@ -53,13 +52,13 @@ private:
 
     void ReadBatteryData() {
         if (max17048_get_soc(&soc) == ESP_OK) {
-            ESP_LOGI("PowerManager", "----------电池电量: %.2f %%", (double)soc);
+            ESP_LOGI("PowerManager", "----------电池电量: %.2f %%", soc);
             if (soc < 0) soc = 0;
             if (soc > 100) soc = 100;
             battery_level_ = (soc / 20) * 20;
         }
         if (max17048_get_voltage(&voltage) == ESP_OK) {
-            ESP_LOGI("PowerManager", "----------电池电压: %.3fV", (double)voltage);
+            ESP_LOGI("PowerManager", "----------电池电压: %.3fV", voltage);
             // if(voltage - last_voltage > 0.01f){
             //     ESP_LOGI("PowerManager", "充电中");
             // }
@@ -76,11 +75,7 @@ public:
         max_config.i2c_freq_hz = 100000;   // 100kHz I2C frequency
         
         // Initialize fuel gauge
-        esp_err_t err = max17048_init_on_bus_with_config(&max_config);
-        if (err != ESP_OK) {
-            ESP_LOGE("PowerManager", "MAX17048 initialization failed: %s", esp_err_to_name(err));
-            // 不要崩溃，继续运行，只是电池管理功能不可用
-        }
+        ESP_ERROR_CHECK(max17048_init_on_bus_with_config(&max_config));
 
         // 创建1秒的电池电量检查定时器
         esp_timer_create_args_t timer_args = {
@@ -93,14 +88,8 @@ public:
             .name = "battery_check_timer",
             .skip_unhandled_events = true,
         };
-        err = esp_timer_create(&timer_args, &timer_handle_);
-        if (err != ESP_OK) {
-            ESP_LOGE("PowerManager", "Timer creation failed: %s", esp_err_to_name(err));
-        }
-        err = esp_timer_start_periodic(timer_handle_, 1000000);
-        if (err != ESP_OK) {
-            ESP_LOGE("PowerManager", "Timer start failed: %s", esp_err_to_name(err));
-        }
+        ESP_ERROR_CHECK(esp_timer_create(&timer_args, &timer_handle_));
+        ESP_ERROR_CHECK(esp_timer_start_periodic(timer_handle_, 1000000));
         // ReadBatteryData();
     }
 

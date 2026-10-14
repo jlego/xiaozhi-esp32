@@ -629,6 +629,9 @@ choice BOARD_TYPE
     config BOARD_TYPE_ZHENGCHEN_CAM
         bool "Zhengchen AI Camera Wi-Fi (征辰科技)"
         depends on IDF_TARGET_ESP32S3
+    config BOARD_TYPE_ESP_WATCH_S3A
+        bool "ESP-WATCH-S3A开发板"
+        depends on IDF_TARGET_ESP32S3
     config BOARD_TYPE_ESP_WATCH_S3A3
         bool "ESP-WATCH-S3A3开发板"
         depends on IDF_TARGET_ESP32S3
