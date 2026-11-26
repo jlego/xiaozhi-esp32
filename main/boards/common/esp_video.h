@@ -53,4 +53,11 @@ public:
     virtual bool SetHMirror(bool enabled) override;
     virtual bool SetVFlip(bool enabled) override;
     virtual std::expected<std::string, std::string> Explain(const std::string& question) override;
+
+    bool IsInitialized() const { return streaming_on_ && video_fd_ >= 0; }
+    const uint8_t* GetFrameData() const { return frame_.data; }
+    size_t GetFrameLength() const { return frame_.len; }
+    uint16_t GetFrameWidth() const { return frame_.width; }
+    uint16_t GetFrameHeight() const { return frame_.height; }
+    uint32_t GetFrameFormat() const { return frame_.format; }
 };

@@ -644,6 +644,9 @@ choice BOARD_TYPE
     config BOARD_TYPE_ESP_EYE
         bool "ESP-EYE开发板"
         depends on IDF_TARGET_ESP32S3
+    config BOARD_TYPE_ESP_GLASSES
+        bool "ESP-GLASSES开发板"
+        depends on IDF_TARGET_ESP32S3
 endchoice
 
 choice XIAOZHI_NETWORK_TYPE
