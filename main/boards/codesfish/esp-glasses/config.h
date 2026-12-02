@@ -18,7 +18,7 @@
 #define AUDIO_SPKR_I2S_GPIO_LRCLK   GPIO_NUM_4
 #define AUDIO_SPKR_I2S_GPIO_DATA    GPIO_NUM_7
 
-//====================ZTS6872SE 双麦克风（PDM，共用 CLK/DATA；CLK 复用扬声器 BCLK）
+//====================ZTS6872SE 双麦克风（PDM）
 #define AUDIO_MIC_I2S_GPIO_BCLK     GPIO_NUM_3
 #define AUDIO_MIC_I2S_GPIO_DATA     GPIO_NUM_6
 
